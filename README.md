@@ -1,125 +1,54 @@
 # epiTrello
 
-**epiTrello** is a Trello-like application built with Nuxt 3. It allows users to manage workspaces, boards, lists, and cards in an intuitive and responsive interface. This README provides an overview of the project, setup instructions, and guidelines for development and production.
+A Trello-style project board, front and back end in one Nuxt 3 app: workspaces, boards, lists and drag-and-drop cards, with members, roles, labels, assignees and an admin area.
+Built solo for an Epitech professional-work project (B-PRO-500, 2024–2025).
 
-## Table of Contents
+## Features
 
-- [Project Overview](#project-overview)
-- [Setup](#setup)
-- [Development](#development)
-- [Production](#production)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Additional Resources](#additional-resources)
-- [Contributing](#contributing)
-- [License](#license)
+- **Boards**: workspaces → boards → lists → cards, reordered by drag and drop (vuedraggable), with labels and assignees on each card.
+- **Teams**: invite members to a workspace or a board, with per-member roles.
+- **Accounts**: email + password sign-up (bcrypt, JWT in a cookie) or Google sign-in (OAuth 2), route guards for signed-in / signed-out / admin pages.
+- **Admin**: manage users and their workspaces, usage statistics page.
+- Light / dark mode, i18n-ready (English).
 
-## Project Overview
+## Stack
 
-epiTrello is designed to offer a project management tool with features similar to Trello. Users can create and organize tasks into boards and lists, and track progress visually. This project leverages Nuxt 3 for its modern framework and server-side rendering capabilities.
+| Layer | Tech |
+| --- | --- |
+| Front end | Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, VeeValidate + Yup |
+| Back end | Nuxt server routes (REST, 54 endpoints under `server/api/`) |
+| Data | SQLite (schema in `public/schema.sql`, created on first request) |
+| Auth | bcrypt, jsonwebtoken, Google OAuth 2 |
+| CI | GitHub Actions: install + production build on each push |
 
-## Setup
+## Run it
 
-To get started with **epiTrello**, you'll need to install the project dependencies. You can use one of the following package managers:
-
-```
-# npm
+```bash
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev            # http://localhost:3000
 ```
 
-## Development
+The SQLite file (`database.db`, or `$DB_NAME.db`) is created at the project root on the first request.
+Google sign-in is optional and reads `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `GOOGLE_AUTH_URI` and `GOOGLE_TOKEN_URI` from the environment.
 
-Start the development server to work on the application locally:
+Production build:
 
-```
-# npm
-npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+```bash
+npm run build && npm run preview
 ```
 
-The application will be available at [http://localhost:3000](http://localhost:3000).
+A Nix flake (`flake.nix`) provides the dev shell.
 
-## Production
-
-To build the application for production, use the following command:
+## Project layout
 
 ```
-# npm
-npm run build
-
-# pnpm
-pnpm run build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pages/        user and admin pages (file-based routes)
+components/   board, list, card, forms, navigation
+server/api/   REST endpoints: auth, users, workspaces, boards, lists, cards, labels, members
+middleware/   route guards (auth, admin)
+public/       schema.sql and static assets
 ```
 
-After building, you can preview the production build locally with:
+## Licence
 
-```
-# npm
-npm run preview
-
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-## Testing
-
-To ensure the quality and reliability of the application, run the tests using the command:
-
-```
-# npm
-npm test
-
-# pnpm
-pnpm test
-
-# yarn
-yarn test
-
-# bun
-bun test
-```
-
-Make sure you have set up your testing environment and have the necessary test scripts defined in your `package.json`.
-
-## Deployment
-
-For deployment, follow the [Nuxt 3 deployment documentation](https://nuxt.com/docs/getting-started/deployment). You can deploy the application to various hosting platforms such as Vercel, Netlify, or a custom server.
-
-## Additional Resources
-
-- [Nuxt 3 Documentation](https://nuxt.com/docs/getting-started/introduction)
-- [Vue.js Documentation](https://vuejs.org/)
-- [Prisma Documentation](https://www.prisma.io/docs/)
-
-## License
-
-This project is part of [Epitech School](https://www.epitech.eu/ecole-informatique-apres-bac/) 5-years program
+Part of the [Epitech](https://www.epitech.eu/) five-year programme.
